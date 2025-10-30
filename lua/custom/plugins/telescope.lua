@@ -69,4 +69,14 @@ return { -- Fuzzy Finder (files, lsp, etc)
       builtin.find_files { cwd = vim.fn.stdpath 'config' }
     end, { desc = '[S]earch [N]eovim files' })
   end,
+  opts = {
+    pickers = {
+      find_files = {
+        find_command = { 'rg', '--files', '--hidden', '-g', '!.git' },
+        layout_config = {
+          height = 0.70,
+        },
+      },
+    },
+  },
 }

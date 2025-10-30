@@ -12,6 +12,13 @@ return {
   },
   opts = {
     filesystem = {
+      filtered_items = {
+        always_show = {
+          '.env',
+          '.env.local',
+          '.gitignore',
+        },
+      },
       window = {
         mappings = {
           ['<C-n>'] = 'close_window',
