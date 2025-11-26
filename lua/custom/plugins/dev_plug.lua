@@ -15,7 +15,7 @@ return {
   },
   {
     name = 'quicklazygit',
-    dir = 'C:/Users/1/AppData/Local/nvim/quicklazygit.nvim/',
+    dir = 'C:/Users/1/AppData/Local/pluginsNvim/quicklazygit.nvim/',
     dev = true,
     opts = {
       keymap = {
