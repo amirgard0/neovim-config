@@ -7,7 +7,12 @@ return { -- Collection of various small independent plugins/modules
     --  - va)  - [V]isually select [A]round [)]paren
     --  - yinq - [Y]ank [I]nside [N]ext [Q]uote
     --  - ci'  - [C]hange [I]nside [']quote
-    require('mini.ai').setup { n_lines = 500 }
+    require('mini.ai').setup {
+      {
+        n_lines = 500,
+        search_method = 'cover_or_next',
+      },
+    }
 
     -- Add/delete/replace surroundings (brackets, quotes, etc.)
     --
@@ -31,6 +36,12 @@ return { -- Collection of various small independent plugins/modules
       return '%2l:%-2v'
     end
 
+    local spec_treesitter = require('mini.ai').gen_spec.treesitter
+    vim.b.miniai_config = {
+      custom_textobjects = {
+        t = spec_treesitter { a = '@function.outer', i = '@function.inner' },
+      },
+    }
     -- ... and there is more!
     --  Check out: https://github.com/echasnovski/mini.nvim
   end,
