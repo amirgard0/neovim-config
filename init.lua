@@ -11,6 +11,23 @@ vim.g.show_keys = true
 -- See `:help vim.o`
 -- NOTE: You can change these options as you wish!
 --  For more options, you can see `:help option-list`
+--
+-- Add to your init.lua
+local function copy(lines, _)
+  vim.fn.system('win32yank.exe -i --crlf', lines)
+end
+
+local function paste()
+  return vim.fn.split(vim.fn.system('win32yank.exe -o --lf'), '\n')
+end
+
+if vim.fn.has('wsl') == 1 then
+  vim.g.clipboard = {
+    name = 'WslClipboard',
+    copy = { ['+'] = copy, ['*'] = copy },
+    paste = { ['+'] = paste, ['*'] = paste },
+  }
+end
 
 -- Make line numbers default
 vim.o.number = true
@@ -130,7 +147,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
   callback = function()
-    vim.hl.on_yank()
+    vim.highlight.on_yank()
   end,
 })
 

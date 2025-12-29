@@ -1,48 +1,36 @@
 return { -- Collection of various small independent plugins/modules
   'echasnovski/mini.nvim',
+  dependencies = { 'nvim-treesitter/nvim-treesitter' },
   config = function()
     -- Better Around/Inside textobjects
-    --
-    -- Examples:
-    --  - va)  - [V]isually select [A]round [)]paren
-    --  - yinq - [Y]ank [I]nside [N]ext [Q]uote
-    --  - ci'  - [C]hange [I]nside [']quote
     require('mini.ai').setup {
-      {
-        n_lines = 500,
-        search_method = 'cover_or_next',
-      },
+      n_lines = 500,
+      search_method = 'cover_or_next',
+      -- custom_textobjects = {
+      --   -- Override 't' and 'T' textobjects to use Tree-sitter instead of Mini.ai's built-in logic
+      --   t = require('mini.ai').gen_spec.treesitter({
+      --     a = '@tag.outer', -- for 'at' - around tag
+      --     i = '@tag.inner', -- for 'it' - inside tag
+      --   }, { use_nvim_treesitter = true, language = { 'tsx', 'typescriptreact' } }),
+      --
+      --   -- Optionally override 'T' as well if you use it
+      --   T = require('mini.ai').gen_spec.treesitter({
+      --     a = '@tag.outer', -- for 'aT' - around tag
+      --     i = '@tag.inner', -- for 'iT' - inside tag
+      --   }, { use_nvim_treesitter = true, language = { 'tsx', 'typescriptreact' } }),
+      -- },
     }
 
     -- Add/delete/replace surroundings (brackets, quotes, etc.)
-    --
-    -- - saiw) - [S]urround [A]dd [I]nner [W]ord [)]Paren
-    -- - sd'   - [S]urround [D]elete [']quotes
-    -- - sr)'  - [S]urround [R]eplace [)] [']
     require('mini.surround').setup()
 
-    -- Simple and easy statusline.
-    --  You could remove this setup call if you don't like it,
-    --  and try some other statusline plugin
+    -- Simple and easy statusline
     local statusline = require 'mini.statusline'
-    -- set use_icons to true if you have a Nerd Font
     statusline.setup { use_icons = vim.g.have_nerd_font }
 
-    -- You can configure sections in the statusline by overriding their
-    -- default behavior. For example, here we set the section for
-    -- cursor location to LINE:COLUMN
     ---@diagnostic disable-next-line: duplicate-set-field
     statusline.section_location = function()
       return '%2l:%-2v'
     end
-
-    local spec_treesitter = require('mini.ai').gen_spec.treesitter
-    vim.b.miniai_config = {
-      custom_textobjects = {
-        t = spec_treesitter { a = '@function.outer', i = '@function.inner' },
-      },
-    }
-    -- ... and there is more!
-    --  Check out: https://github.com/echasnovski/mini.nvim
   end,
 }
