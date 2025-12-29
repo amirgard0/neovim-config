@@ -12,6 +12,8 @@ A starting point for Neovim that is:
 
 ## Installation
 
+#### If you want the linux version just go to the "linux" branch
+
 ### Install Neovim
 
 Kickstart.nvim targets *only* the latest
